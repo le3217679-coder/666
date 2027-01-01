@@ -1,0 +1,17 @@
+{
+  "name": "浏览器收藏本页",
+  "short_name": "每日更新",
+  "description": "每日更新最新地址导航",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#ff5e94",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
