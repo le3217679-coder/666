@@ -2,70 +2,33 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ff5e94">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="浏览器收藏本页，每日更新最新地址导航">
   <title>浏览器收藏本页|每日更新</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M13 2 6 13h6l-1 9 7-12h-6l1-8Z"></path></svg>
-        </span>
-        <strong>8zkk.cc</strong>
-      </div>
-      <div class="top-actions">
-        <button class="top-action bookmark-action" id="saveTip" type="button" aria-label="收藏本页">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"></path></svg>
-        </button>
-        <button class="top-action" id="themeButton" type="button" aria-label="切换深色模式">
-          <svg class="reload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"></path></svg>
-        </button>
-      </div>
-    </header>
-
-    <section class="content">
+  <main class="page">
+    <section class="hero">
       <h1>浏览器收藏本页|每日更新</h1>
-      <p class="permanent">永久网址：<strong>8zkk.cc</strong></p>
-
-      <div class="links" aria-label="可用入口">
-        <a class="zone zone-one" href="http://hrm.edu.cn/xf1i5mrl2291845769" target="_blank" rel="noopener noreferrer">
-          <span>→ → VIP ① 区 ← ←</span>
-        </a>
-        <a class="zone zone-two" href="http://hrm.edu.cn/xf1i5mrl2291845769" target="_blank" rel="noopener noreferrer">
-          <span>→ → VIP ② 区 ← ←</span>
-        </a>
-      </div>
-
-      <p class="notice">点击VIP区 无法打开，在此页面刷新</p>
-      <p class="instruction">切记每次观看,打开从 <strong>8zkk.cc</strong> 本页面进入</p>
+      <p>永久网址：<strong>f.5zkk.cc</strong></p>
     </section>
 
-    <nav class="bottom-nav" aria-label="页面导航">
-      <button type="button" aria-label="返回" onclick="history.back()">
-        <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
-      </button>
-      <button type="button" aria-label="页面" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <span class="tab-number">7</span>
-      </button>
-      <button class="nav-center" type="button" aria-label="首页" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <span>Ai</span>
-      </button>
-      <button type="button" aria-label="菜单" id="menuButton">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-      </button>
-      <button type="button" aria-label="主页" onclick="location.reload()">
-        <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3V11Z"></path></svg>
-      </button>
-    </nav>
-  </main>
+    <section class="buttons">
+      <a class="btn btn-one" href="https://你的第一个链接" target="_blank" rel="noopener noreferrer">
+        → → VIP ① 区 ← ←
+      </a>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">请使用浏览器收藏本页</div>
-  <script src="script.js"></script>
+      <a class="btn btn-two" href="https://你的第二个链接" target="_blank" rel="noopener noreferrer">
+        → → VIP ② 区 ← ←
+      </a>
+    </section>
+
+    <section class="tips">
+      <p>点击VIP区 无法打开，在此页面刷新</p>
+      <p>切记每次观看,打开从 <strong>f.5zkk.cc</strong> 本页面进入</p>
+    </section>
+  </main>
 </body>
 </html>
