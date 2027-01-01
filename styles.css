@@ -28,16 +28,20 @@ body {
   font-weight: 900;
   background: linear-gradient(
     90deg,
-    #e31b56,
-    #ed6500,
-    #c08b00,
-    #078a6a,
-    #087ec2,
-    #674ac5
+    #ff003c,
+    #ff7a00,
+    #ffe600,
+    #00ff66,
+    #00d9ff,
+    #3366ff,
+    #cc00ff,
+    #ff003c
   );
+  background-size: 400% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: titleFlow 18s linear infinite;
 }
 
 .page-title {
@@ -62,14 +66,18 @@ body {
   border-radius: 20px;
   color: #fff;
   background: linear-gradient(
-    110deg,
-    #e31b56 0%,
-    #ed5900 24%,
-    #a87800 44%,
-    #07805b 63%,
-    #0878bd 81%,
-    #674ac5 100%
+    90deg,
+    #ff003c,
+    #ff7a00,
+    #ffe600,
+    #00ff66,
+    #00d9ff,
+    #3366ff,
+    #cc00ff,
+    #ff003c
   );
+  background-size: 400% 100%;
+  animation: buttonFlow 24s linear infinite;
   box-shadow:
     0 10px 24px rgba(34, 41, 73, 0.16),
     0 3px 8px rgba(34, 41, 73, 0.1);
@@ -81,6 +89,28 @@ body {
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
   transition: box-shadow 0.18s ease, transform 0.18s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+.movie-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: sweep 15s ease-in-out infinite;
+}
+
+.movie-btn span {
+  position: relative;
+  z-index: 1;
 }
 
 .movie-btn:focus-visible {
@@ -101,6 +131,36 @@ body {
   font-weight: 700;
 }
 
+@keyframes titleFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 400% 50%;
+  }
+}
+
+@keyframes buttonFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 400% 50%;
+  }
+}
+
+@keyframes sweep {
+  0% {
+    left: -120%;
+  }
+  55% {
+    left: 130%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
 @media (hover: hover) {
   .movie-btn:hover {
     transform: translateY(-2px);
@@ -115,6 +175,8 @@ body {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
