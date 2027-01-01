@@ -4,8 +4,8 @@
   "description": "每日更新最新地址导航",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#f7f8fc",
+  "theme_color": "#ff5e94",
   "icons": [
     {
       "src": "icon.svg",
