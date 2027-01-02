@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="导航入口">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff6d96"/>
-      <stop offset=".55" stop-color="#ad72ee"/>
-      <stop offset="1" stop-color="#6b86ef"/>
+      <stop offset="0" stop-color="#18b6f6"/>
+      <stop offset="1" stop-color="#9b4de0"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="116" fill="url(#g)"/>
-  <circle cx="256" cy="256" r="118" fill="none" stroke="#fff" stroke-width="38"/>
-  <path d="M256 138v236M138 256h236" stroke="#fff" stroke-width="38" stroke-linecap="round"/>
-  <circle cx="256" cy="256" r="42" fill="#fff"/>
+  <rect width="512" height="512" rx="123" ry="123" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M123 256h178"/>
+    <path d="M262 214l42 42-42 42"/>
+  </g>
 </svg>
