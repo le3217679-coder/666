@@ -31,5 +31,17 @@
       <p>切记每次观看，打开从 <strong>8zkk.cc</strong> 本页面进入</p>
     </div>
   </main>
+  <script>
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) {
+        document.querySelectorAll('.movie-btn').forEach(function (btn) {
+          btn.classList.remove('back-enter');
+          void btn.offsetWidth;
+          btn.classList.add('back-enter');
+        });
+      }
+    });
+  </script>
+
 </body>
 </html>
