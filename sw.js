@@ -1,4 +1,4 @@
-const CACHE = "site-v2"; // 每次改样式就把 v2 改成 v3、v4
+const CACHE = "site-v3";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
