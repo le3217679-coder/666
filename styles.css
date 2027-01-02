@@ -11,6 +11,7 @@
   --brand-a: #18b6f6;
   --brand-b: #9b4de0;
   --accent: #d71935;
+  --line: rgba(155, 77, 224, 0.32);
 }
 
 html {
@@ -64,7 +65,6 @@ body {
   to { background-position: 400% 50%; }
 }
 
-/* 极旧内核不支持背景裁剪时退回纯色，避免文字整体隐形 */
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
   .grad {
     background-image: none;
@@ -82,7 +82,6 @@ body {
   letter-spacing: 1px;
 }
 
-/* 副标题比主标题低一档，避免两个 900 粗字抢层级 */
 .page-subtitle {
   margin: 0 0 26px;
   font-size: clamp(18px, 4.6vw, 21px);
@@ -91,7 +90,7 @@ body {
   letter-spacing: 0.5px;
 }
 
-/* ===== 入口按钮（已缩小） ===== */
+/* ===== 按钮公共样式 ===== */
 .movie-btn {
   display: flex;
   align-items: center;
@@ -101,9 +100,6 @@ body {
   margin: 0 auto 12px;
   padding: 13px 16px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--brand-a), var(--brand-b));
-  box-shadow: 0 6px 16px rgba(34, 41, 73, 0.16);
-  color: #ffffff;
   font-size: clamp(16px, 4.4vw, 18px);
   font-weight: 700;
   line-height: 1.2;
@@ -111,7 +107,7 @@ body {
   text-align: center;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
 }
 
 .movie-btn span {
@@ -121,19 +117,48 @@ body {
 
 .movie-btn:active {
   transform: scale(0.97);
-  box-shadow: 0 4px 10px rgba(34, 41, 73, 0.16);
-  filter: brightness(0.96);
-}
-
-@media (hover: hover) {
-  .movie-btn:hover {
-    box-shadow: 0 10px 26px rgba(34, 41, 73, 0.24);
-  }
 }
 
 .movie-btn:focus-visible {
   outline: 3px solid rgba(155, 77, 224, 0.55);
   outline-offset: 3px;
+}
+
+/* ===== 主入口：渐变实心 ===== */
+.movie-btn.primary {
+  background: linear-gradient(90deg, var(--brand-a), var(--brand-b));
+  box-shadow: 0 6px 16px rgba(34, 41, 73, 0.16);
+  color: #ffffff;
+}
+
+.movie-btn.primary:active {
+  box-shadow: 0 4px 10px rgba(34, 41, 73, 0.16);
+  filter: brightness(0.96);
+}
+
+@media (hover: hover) {
+  .movie-btn.primary:hover {
+    box-shadow: 0 10px 26px rgba(34, 41, 73, 0.24);
+  }
+}
+
+/* ===== 备用入口：浅色描边 ===== */
+.movie-btn.secondary {
+  background: rgba(155, 77, 224, 0.06);
+  border: 1.5px solid var(--line);
+  color: #7b2cff;
+  box-shadow: none;
+}
+
+.movie-btn.secondary:active {
+  background: rgba(155, 77, 224, 0.12);
+}
+
+@media (hover: hover) {
+  .movie-btn.secondary:hover {
+    background: rgba(155, 77, 224, 0.1);
+    border-color: rgba(155, 77, 224, 0.5);
+  }
 }
 
 /* ===== 底部提示 ===== */
@@ -158,7 +183,7 @@ body {
   user-select: all;
 }
 
-/* ===== 窄屏与动效偏好 ===== */
+/* ===== 窄屏适配 ===== */
 @media (max-width: 360px) {
   body {
     padding-left: 16px;
@@ -170,6 +195,7 @@ body {
   }
 }
 
+/* ===== 减少动画 ===== */
 @media (prefers-reduced-motion: reduce) {
   .grad {
     animation: none;
