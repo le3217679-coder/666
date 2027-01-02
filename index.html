@@ -18,23 +18,22 @@
 
     <p class="page-subtitle grad">永久网址：8zkk.cc</p>
 
-    <a class="movie-btn" href="http://tianjinchengtong.cn/xf1i5mrl2296708311" target="_blank" rel="noopener noreferrer">
+    <a class="movie-btn primary" href="http://tianjinchengtong.cn/xf1i5mrl2296708311" target="_blank" rel="noopener noreferrer">
       <span>→ → 入口一 ← ←</span>
     </a>
 
-    <!-- 入口二：把下面的 href 换成你的备用域名地址；只留一个入口时可整段删除 -->
-    <a class="movie-btn" href="http://tianjinchengtong.cn/xf1i5mrl2296708311" target="_blank" rel="noopener noreferrer">
+    <!-- 入口二：把下面的 href 换成备用地址；不需要时可整段删除 -->
+    <a class="movie-btn secondary" href="http://tianjinchengtong.cn/xf1i5mrl2296708311" target="_blank" rel="noopener noreferrer">
       <span>→ → 入口二 ← ←</span>
     </a>
 
     <div class="tips">
-      <p>点击入口无法打开，可刷新页面</p>
-      <p>从本页面进入：<strong>8zkk.cc</strong></p>
+      <p>无法打开时，可刷新页面或切换入口</p>
+      <p>永久网址：<strong>8zkk.cc</strong></p>
     </div>
   </main>
 
   <script>
-    // 只有 https 或 localhost 才能注册 Service Worker，失败时静默跳过
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
         navigator.serviceWorker.register("./sw.js").catch(function () {});
