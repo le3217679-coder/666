@@ -1,85 +1,117 @@
-* {
+/* ===== 基础重置 ===== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+:root {
+  --ink: #24242a;
+  --muted: #5a5a68;
+  --brand-a: #18b6f6;
+  --brand-b: #9b4de0;
+  --accent: #d71935;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
-  padding: 40px 20px 48px;
+  padding: calc(32px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #ffffff;
-  color: #24242a;
+  color: var(--ink);
   font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 .page {
   width: 100%;
   max-width: 520px;
-  margin: 0 auto;
   text-align: center;
+}
+
+/* ===== 彩色渐变标题 ===== */
+.grad {
+  background-image: linear-gradient(
+    90deg,
+    #ff003c,
+    #ff7a00,
+    #ffe600,
+    #00ff66,
+    #00d9ff,
+    #3366ff,
+    #cc00ff,
+    #ff003c
+  );
+  background-size: 400% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #7b2cff;
+  animation: grad-flow 8s linear infinite;
+}
+
+@keyframes grad-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 400% 50%; }
+}
+
+/* 极旧内核不支持背景裁剪时退回纯色，避免文字整体隐形 */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .grad {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+    color: #7b2cff;
+    animation: none;
+  }
 }
 
 .page-title {
-  margin: 0 0 20px;
-  font-size: 28px;
-  line-height: 1.4;
+  margin: 0 0 14px;
+  font-size: clamp(26px, 7vw, 32px);
+  line-height: 1.3;
   font-weight: 900;
-  background-image: linear-gradient(
-    90deg,
-    #ff003c,
-    #ff7a00,
-    #ffe600,
-    #00ff66,
-    #00d9ff,
-    #3366ff,
-    #cc00ff,
-    #ff003c
-  );
-  background-size: 400% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: #7b2cff;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
 }
 
+/* 副标题比主标题低一档，避免两个 900 粗字抢层级 */
 .page-subtitle {
-  margin: 0 0 30px;
-  font-size: 24px;
-  line-height: 1.3;
-  font-weight: 900;
-  background-image: linear-gradient(
-    90deg,
-    #ff003c,
-    #ff7a00,
-    #ffe600,
-    #00ff66,
-    #00d9ff,
-    #3366ff,
-    #cc00ff,
-    #ff003c
-  );
-  background-size: 400% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: #7b2cff;
-  -webkit-text-fill-color: transparent;
+  margin: 0 0 26px;
+  font-size: clamp(18px, 4.6vw, 21px);
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: 0.5px;
 }
 
+/* ===== 入口按钮（已缩小） ===== */
 .movie-btn {
-  display: block;
-  width: 100%;
-  margin: 0 0 18px;
-  padding: 24px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 360px);
+  min-height: 52px;
+  margin: 0 auto 12px;
+  padding: 13px 16px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #18b6f6, #9b4de0);
+  background: linear-gradient(90deg, var(--brand-a), var(--brand-b));
+  box-shadow: 0 6px 16px rgba(34, 41, 73, 0.16);
   color: #ffffff;
-  font-size: 22px;
+  font-size: clamp(16px, 4.4vw, 18px);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 8px 20px rgba(34, 41, 73, 0.18);
   -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
 .movie-btn span {
@@ -87,14 +119,67 @@ body {
   z-index: 2;
 }
 
+.movie-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 10px rgba(34, 41, 73, 0.16);
+  filter: brightness(0.96);
+}
+
+@media (hover: hover) {
+  .movie-btn:hover {
+    box-shadow: 0 10px 26px rgba(34, 41, 73, 0.24);
+  }
+}
+
+.movie-btn:focus-visible {
+  outline: 3px solid rgba(155, 77, 224, 0.55);
+  outline-offset: 3px;
+}
+
+/* ===== 底部提示 ===== */
 .tips {
-  margin-top: 10px;
-  color: #44444c;
-  font-size: 17px;
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 16px;
   line-height: 1.75;
 }
 
+.tips p {
+  margin: 0;
+}
+
+.tips p + p {
+  margin-top: 6px;
+}
+
 .tips strong {
-  color: #d71935;
+  color: var(--accent);
   font-weight: 700;
+  user-select: all;
+}
+
+/* ===== 窄屏与动效偏好 ===== */
+@media (max-width: 360px) {
+  body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .movie-btn {
+    padding: 12px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grad {
+    animation: none;
+  }
+
+  .movie-btn {
+    transition: none;
+  }
+
+  .movie-btn:active {
+    transform: none;
+  }
 }
