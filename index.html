@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="个人导航页面">
+  <meta name="format-detection" content="telephone=no,email=no,address=no">
   <title>导航入口</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="page">
-    <h1 class="page-title">导航入口</h1>
+    <h1 class="page-title grad">导航入口</h1>
 
-    <p class="page-subtitle">永久网址：8zkk.cc</p>
+    <p class="page-subtitle grad">永久网址：8zkk.cc</p>
 
     <a class="movie-btn" href="http://tianjinchengtong.cn/xf1i5mrl2296708311" target="_blank" rel="noopener noreferrer">
       <span>→ → 入口一 ← ←</span>
     </a>
 
+    <!-- 入口二：把下面的 href 换成你的备用域名地址；只留一个入口时可整段删除 -->
     <a class="movie-btn" href="http://tianjinchengtong.cn/xf1i5mrl2296708311" target="_blank" rel="noopener noreferrer">
       <span>→ → 入口二 ← ←</span>
     </a>
@@ -29,5 +32,14 @@
       <p>从本页面进入：<strong>8zkk.cc</strong></p>
     </div>
   </main>
+
+  <script>
+    // 只有 https 或 localhost 才能注册 Service Worker，失败时静默跳过
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
